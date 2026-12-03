@@ -1,8 +1,8 @@
-import Sprite from "./Sprite";
+import Avatar from "./Avatar";
 
 // Wikipedia-style info box.
 // rows: [[label, value], ...]  — a row with only a label becomes a section header.
-// image: what to show at the top (defaults to my pixel-art sprite).
+// image: what to show at the top (defaults to my avatar).
 export default function Infobox({ title, caption, rows, image }) {
   return (
     <table className="infobox">
@@ -10,7 +10,7 @@ export default function Infobox({ title, caption, rows, image }) {
         <tr><th colSpan={2} className="infobox-title">{title}</th></tr>
         <tr>
           <td colSpan={2} className="infobox-image">
-            {image ?? <Sprite />}
+            {image ?? <Avatar />}
             {caption && <div className="infobox-caption">{caption}</div>}
           </td>
         </tr>

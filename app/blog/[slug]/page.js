@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Toc from "../../../components/Toc";
 import { formatDate, getPost, getPosts } from "../../../lib/content";
+import { MOOD } from "../../../lib/site";
 
 export function generateStaticParams() {
   return getPosts().map((p) => ({ slug: p.slug }));
@@ -21,12 +21,18 @@ export default async function Post({ params }) {
   const post = getPost((await params).slug);
   if (!post) notFound();
   return (
-    <>
-      <h1>{post.meta.title}</h1>
-      <p className="tagline">From samy.lol, the personal homepage</p>
-      <p className="post-meta">Posted {formatDate(post.meta.date)} · <Link href="/blog">All posts</Link></p>
-      {post.headings.length > 2 && <Toc items={post.headings} />}
-      <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
-    </>
+    <div className="single">
+      <p className="tiny"><Link href="/blog">« Back to all posts</Link></p>
+      <div className="box">
+        <div className="box-title">{formatDate(post.meta.date)}</div>
+        <div className="box-body">
+          <h1 className="entry-title" style={{ fontSize: 20 }}>{post.meta.title}</h1>
+          <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+          <div className="entry-foot">
+            Current mood: {post.meta.mood || MOOD} · <Link href="/contact">Send me a message</Link>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

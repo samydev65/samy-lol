@@ -28,4 +28,4 @@ Getting something online is the easy part. The real work is in the small stuff: 
 
 ## What's next
 
-I'm going to keep adding projects and videos as I make them, and use this blog to write about what I'm learning along the way. Thanks for stopping by!
+I'm going to keep adding projects and videos as I make them, and use this blog to write about what I'm learning along the way.

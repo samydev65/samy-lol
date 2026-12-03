@@ -1,27 +1,32 @@
 import ContactForm from "../../components/ContactForm";
-import { EMAIL, SOCIALS } from "../../lib/site";
+import { DISPLAY_NAME, EMAIL, SOCIALS } from "../../lib/site";
 
 export const metadata = { title: "Contact" };
 
 export default function Contact() {
   return (
-    <>
-      <h1>Contact</h1>
-      <p className="tagline">From samy.lol, the personal homepage</p>
-      <p>Want to reach me about a project, a collab or the site? Here&apos;s where to find me.</p>
+    <div className="single">
+      <h1 className="page-title">Send {DISPLAY_NAME} a Message</h1>
 
-      <table className="wikitable">
-        <tbody>
-          <tr><th>E-mail</th><td><a href={`mailto:${EMAIL}`}>{EMAIL}</a></td></tr>
-          {SOCIALS.map(([label, href, text]) => (
-            <tr key={label}><th>{label}</th><td><a href={href} rel="noopener noreferrer" target="_blank">{text}</a></td></tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="box">
+        <div className="box-title">✉️ New Message</div>
+        <div className="box-body">
+          <p>Want to reach me about a project, a collab or the site? Fill this in and it lands straight in my inbox.</p>
+          <ContactForm />
+        </div>
+      </div>
 
-      <h2>Send me a message</h2>
-      <p>Fill this in and it lands straight in my inbox. Leave your e-mail so I can write back.</p>
-      <ContactForm />
-    </>
+      <div className="box">
+        <div className="box-title">Other ways to find me</div>
+        <table className="kv">
+          <tbody>
+            <tr><th>E-mail</th><td><a href={`mailto:${EMAIL}`}>{EMAIL}</a></td></tr>
+            {SOCIALS.map(([label, href, text]) => (
+              <tr key={label}><th>{label}</th><td><a href={href} rel="noopener noreferrer" target="_blank">{text}</a></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
   );
 }

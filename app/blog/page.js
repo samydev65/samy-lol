@@ -1,25 +1,27 @@
 import Link from "next/link";
 import { formatDate, getPosts } from "../../lib/content";
+import { DISPLAY_NAME, MOOD } from "../../lib/site";
 
 export const metadata = { title: "Blog", description: "Posts and notes about what I'm building and learning." };
 
 export default function Blog() {
   const posts = getPosts();
   return (
-    <>
-      <h1>Blog</h1>
-      <p className="tagline">From samy.lol, the personal homepage</p>
-      <p>Notes on what I&apos;m building and learning. Newest first.</p>
-
-      <ul className="post-list">
-        {posts.map((p) => (
-          <li key={p.slug}>
-            <Link href={`/blog/${p.slug}`}><b>{p.meta.title}</b></Link>{" "}
-            <span className="date">· {formatDate(p.meta.date)}</span>
+    <div className="single">
+      <h1 className="page-title">{DISPLAY_NAME}&apos;s Blog <small>· newest first</small></h1>
+      {posts.length === 0 && <p className="muted">No posts yet.</p>}
+      {posts.map((p) => (
+        <div className="box" key={p.slug}>
+          <div className="box-title">{formatDate(p.meta.date)}</div>
+          <div className="box-body">
+            <h2 className="entry-title"><Link href={`/blog/${p.slug}`}>{p.meta.title}</Link></h2>
             {p.meta.summary && <p>{p.meta.summary}</p>}
-          </li>
-        ))}
-      </ul>
-    </>
+            <div className="entry-foot">
+              Current mood: {p.meta.mood || MOOD} · <Link href={`/blog/${p.slug}`}>Read more »</Link>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }

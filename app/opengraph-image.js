@@ -15,7 +15,7 @@ export default async function OpengraphImage() {
       <div
         style={{
           width: "100%", height: "100%", display: "flex", alignItems: "center",
-          background: "#f6f6f6", padding: "60px 80px", gap: 70,
+          background: "linear-gradient(180deg, #1f63d4 0%, #8dc3f2 62%, #4f9e2c 62.5%, #3d8a22 100%)", padding: "60px 80px", gap: 70,
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -23,15 +23,15 @@ export default async function OpengraphImage() {
           src={`data:image/png;base64,${sprite}`}
           width={352}
           height={440}
-          style={{ border: "2px solid #a2a9b1", imageRendering: "pixelated" }}
+          style={{ border: "6px solid #0831d9", background: "#9fb7cf" }}
           alt=""
         />
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-          <div style={{ fontSize: 96, fontFamily: "serif", color: "#202122", borderBottom: "2px solid #a2a9b1", paddingBottom: 10 }}>
+          <div style={{ fontSize: 104, fontWeight: 900, color: "#ffd23f", textShadow: "6px 6px 0 #1a2a6c", fontStyle: "italic", paddingBottom: 10 }}>
             samy.lol
           </div>
-          <div style={{ fontSize: 30, color: "#54595d", marginTop: 18 }}>From samy.lol, the personal homepage</div>
-          <div style={{ fontSize: 40, color: "#202122", marginTop: 40, lineHeight: 1.3 }}>
+          <div style={{ fontSize: 32, color: "#ffffff", marginTop: 18 }}>welcome to my corner of the web</div>
+          <div style={{ fontSize: 40, color: "#ffffff", marginTop: 40, lineHeight: 1.3 }}>
             Projects, videos and notes on computer engineering, cloud and AI.
           </div>
         </div>

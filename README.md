@@ -5,7 +5,7 @@
 <h1 align="center">samy.lol</h1>
 
 <p align="center">
-  My personal homepage, styled like an encyclopedia article.<br />
+  My personal homepage, styled like an old-school social profile page.<br />
   <a href="https://samy.lol"><b>Visit samy.lol →</b></a>
 </p>
 
@@ -18,25 +18,26 @@ engineering, especially cloud systems and AI, and this is where I put the things
 videos I make and whatever I'm working on next.
 
 I wanted it to feel different from the usual portfolio site, so it's laid out like a classic
-encyclopedia page, with a sidebar, an infobox with a pixel-art version of me, a table of
-contents and plain, readable articles.
+mid-2000s profile page: a light-blue layout, an anime version of me, a profile song, Top 8
+friends and a comment wall.
 
 ## What's on the site
 
-- **Main page:** a quick intro, what I'm up to right now, what I've built, my latest GitHub activity and recent updates.
-- **About:** more about me and the tools I use, complete with footnotes.
+- **Home:** my profile: blurbs, interests, links, projects, GitHub activity, Top 8 and a comment wall.
 - **Projects:** everything I've built, each with its own write-up page.
 - **Videos:** my latest YouTube uploads, loaded automatically.
 - **Blog:** notes on what I'm building and learning.
+- **About:** more about me, my skills and the full-size anime me.
 - **Contact:** a form that sends your message straight to my inbox.
 
 ## Little details
 
-- **Search** every page, project and post from the sidebar, or hit **Random article**.
-- **Dark mode** that follows your device and remembers your choice.
-- My pixel-art profile picture **blinks**. Hover over it and it hops.
-- There's a hidden easter egg. (Hint: it's a very famous cheat code.)
-- Links shared on Discord, iMessage or X show a custom preview card.
+- **Click the anime me.** He hops, says something, and on the About page he waves.
+- **Profile song** player that keeps playing while you browse.
+- **Layouts:** switch between light blue, maroon and dark mode.
+- **Sparkle cursor trail.**
+- **Leave a comment** on the home page.
+- **Search** every page, project and post, or hit **Random**.
 - The site doesn't store anyone's IP address and doesn't use tracking cookies.
 
 ## Built with

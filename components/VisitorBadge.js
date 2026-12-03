@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-// Small fixed box in the bottom-left: number of unique guest visitors (one per IP).
+// "Profile Views": number of unique visitors (one per IP, IPs are only kept as a hash).
 export default function VisitorBadge() {
   const [count, setCount] = useState(null);
 
@@ -12,11 +12,13 @@ export default function VisitorBadge() {
       .catch(() => {});
   }, []);
 
-  if (count === null) return null;
+  const digits = String(count ?? 0).padStart(6, "0").split("");
   return (
-    <div className="visitor-badge" aria-live="polite">
-      <span className="visitor-label">Guest visitors</span>
-      <span className="visitor-count">{count.toLocaleString()}</span>
+    <div className="views" aria-live="polite">
+      <span>Profile Views:</span>
+      <span className="views-digits" aria-label={count === null ? "loading" : String(count)}>
+        {digits.map((d, i) => <i key={i}>{count === null ? "-" : d}</i>)}
+      </span>
     </div>
   );
 }

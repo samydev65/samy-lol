@@ -3,6 +3,7 @@
 //         Write the full article in content/projects/<slug>.md
 // status: "done" | "wip" | "soon"
 // link:   live link (or "")   source: code link (or "")
+// mood:   optional, shown on the project page
 export const PROJECTS = [
   {
     slug: "samy-lol",

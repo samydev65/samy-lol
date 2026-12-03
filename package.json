@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "ship": "node scripts/ship.mjs",
-    "sprite": "node scripts/draw-sprite.mjs"
+    "avatar": "node scripts/draw-avatar.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^1.6.1",
